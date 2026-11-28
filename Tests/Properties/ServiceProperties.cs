@@ -9,7 +9,7 @@ namespace Online_Course_Enrollment_System_Properties.Tests.Properties
 {
     public class ServiceProperties
     {
-        // P5 · Оракул
+        // P5 В· РћСЂР°РєСѓР»
         [Property(Arbitrary = new[] { typeof(CourseArbitraries) })]
         public void P5_Oracle_service_enroll_matches_direct_course_enroll(
             Course course, Student[] students)
@@ -33,7 +33,7 @@ namespace Online_Course_Enrollment_System_Properties.Tests.Properties
             savedCourse.IsFull.Should().Be(directCourse.IsFull);
         }
 
-        // P6 · Метаморфічна
+        // P6 В· РњРµС‚Р°РјРѕСЂС„С–С‡РЅР°
         [Property(Arbitrary = new[] { typeof(CourseArbitraries) })]
         public Property P6_Metamorphic_enrolling_in_extra_course_increases_student_courses_by_one(
             Course c1, Course c2, Student student)
@@ -63,7 +63,7 @@ namespace Online_Course_Enrollment_System_Properties.Tests.Properties
             return ok.When(distinctCourses);
         }
 
-        // P7 · Легко перевірити
+        // P7 В· Р›РµРіРєРѕ РїРµСЂРµРІС–СЂРёС‚Рё
         [Property(Arbitrary = new[] { typeof(CourseArbitraries) })]
         public void P7_EasyToVerify_total_enrollments_equals_successful_enrolls(
             Course course, Student[] students)
@@ -82,7 +82,7 @@ namespace Online_Course_Enrollment_System_Properties.Tests.Properties
             service.TotalEnrollments().Should().Be(successfulEnrolls);
         }
 
-        // Виняток · EnrollmentService.CreateCourse
+        // Р’РёРЅСЏС‚РѕРє В· EnrollmentService.CreateCourse
         [Property(Arbitrary = new[] { typeof(CourseArbitraries) })]
         public void CreateCourse_duplicate_id_throws_invalid_operation(
             Course course, PositiveInt secondCapacity)
@@ -95,7 +95,7 @@ namespace Online_Course_Enrollment_System_Properties.Tests.Properties
             act.Should().Throw<InvalidOperationException>();
         }
 
-        // Виняток · EnrollmentService.Enroll
+        // Р’РёРЅСЏС‚РѕРє В· EnrollmentService.Enroll
         [Property(Arbitrary = new[] { typeof(CourseArbitraries) })]
         public void Enroll_nonexistent_course_throws_key_not_found(
             Course course, Student student)
