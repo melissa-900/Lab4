@@ -9,7 +9,7 @@ namespace Online_Course_Enrollment_System_Properties.Tests.Properties
 {
     public class CourseProperties
     {
-        // P1 · Туди й назад
+        // P1 В· РўСѓРґРё Р№ РЅР°Р·Р°Рґ
         [Property(Arbitrary = new[] { typeof(CourseArbitraries) })]
         public Property P1_RoundTrip_enroll_then_unenroll_restores_state(
             Course course, Student existing, Student target)
@@ -37,7 +37,7 @@ namespace Online_Course_Enrollment_System_Properties.Tests.Properties
             return ok.When(canEnroll);
         }
 
-        // P2 · Інваріант
+        // P2 В· Р†РЅРІР°СЂС–Р°РЅС‚
         [Property(Arbitrary = new[] { typeof(CourseArbitraries) })]
         public void P2_Invariant_enroll_sequence_respects_capacity_and_uniqueness(
             Course course, Student[] students)
@@ -51,7 +51,7 @@ namespace Online_Course_Enrollment_System_Properties.Tests.Properties
             course.Students.Select(s => s.Id).Should().OnlyHaveUniqueItems();
         }
 
-        // P3 · Ідемпотентність
+        // P3 В· Р†РґРµРјРїРѕС‚РµРЅС‚РЅС–СЃС‚СЊ
         [Property(Arbitrary = new[] { typeof(CourseArbitraries) })]
         public void P3_Idempotent_enrolling_same_student_twice_changes_nothing(
             Course course, Student student)
@@ -68,7 +68,7 @@ namespace Online_Course_Enrollment_System_Properties.Tests.Properties
             course.FreeSeats.Should().Be(freeAfterFirst);
         }
 
-        // P4 · Різні шляхи
+        // P4 В· Р С–Р·РЅС– С€Р»СЏС…Рё
         [Property(Arbitrary = new[] { typeof(CourseArbitraries) })]
         public Property P4_DifferentPaths_enroll_order_gives_same_result(
             Course course, Student s1, Student s2)
@@ -96,7 +96,7 @@ namespace Online_Course_Enrollment_System_Properties.Tests.Properties
             return ok.When(enoughSeats);
         }
 
-        // P8 · Без винятків
+        // P8 В· Р‘РµР· РІРёРЅСЏС‚РєС–РІ
         [Property(Arbitrary = new[] { typeof(CourseArbitraries) })]
         public void P8_NoException_enroll_valid_students_never_throws(
             Course course, Student[] students)
@@ -110,7 +110,7 @@ namespace Online_Course_Enrollment_System_Properties.Tests.Properties
             act.Should().NotThrow();
         }
 
-        // Виняток · Course.Unenroll
+        // Р’РёРЅСЏС‚РѕРє В· Course.Unenroll
         [Property(Arbitrary = new[] { typeof(CourseArbitraries) })]
         public void Unenroll_not_enrolled_student_throws_invalid_operation(
             Course course, Student student)
